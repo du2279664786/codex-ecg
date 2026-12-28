@@ -1,0 +1,49 @@
+{
+  "name": "codex-ecg",
+  "version": "0.1.0",
+  "description": "Inline live ECG heartbeat, turn timeline, context health, and quota forecast bar for OpenAI Codex Desktop (macOS).",
+  "homepage": "https://github.com/du2279664786/codex-ecg#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/du2279664786/codex-ecg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/du2279664786/codex-ecg/issues"
+  },
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "codex-ecg": "./bin/codex-ecg.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/codex-ecg.mjs start",
+    "doctor": "node ./bin/codex-ecg.mjs doctor",
+    "demo": "node ./bin/codex-ecg.mjs demo",
+    "test": "node --test ./tests/*.test.mjs"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "chatgpt",
+    "macos",
+    "hud",
+    "ecg",
+    "telemetry",
+    "token-usage",
+    "quota",
+    "developer-tools"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "demo/",
+    "assets/",
+    "scripts/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ]
+}
