@@ -1,38 +1,55 @@
 <div align="center">
   <img src="assets/logo.svg" width="76" height="76" alt="Codex ECG Logo" />
   <h1>Codex ECG</h1>
-  <p><strong>See your AI think, work, and spend — right inside the Codex Desktop composer.</strong></p>
+  <p><strong>Inline status bar &amp; HUD for OpenAI Codex Desktop (macOS) — see your AI think, work, and spend.</strong></p>
   <p>
-    <a href="README.zh-CN.md">简体中文</a> ·
-    <a href="#visual-tour">Screenshots</a> ·
-    <a href="#quick-start-macos">Quick Start</a> ·
-    <a href="#configuration">Configuration</a> ·
-    <a href="#compatibility">Compatibility</a> ·
-    <a href="#faq--troubleshooting">FAQ</a>
+    <a href="https://github.com/du2279664786/codex-ecg/actions/workflows/ci.yml"><img src="https://github.com/du2279664786/codex-ecg/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+    <a href="https://github.com/du2279664786/codex-ecg/releases"><img src="https://img.shields.io/badge/release-v0.1.0-38bdf8" alt="Release v0.1.0" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34d399" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-111827" alt="macOS Apple Silicon and Intel" />
+    <img src="https://img.shields.io/badge/node-%3E%3D22.13-22c55e" alt="Node >= 22.13" />
+    <img src="https://img.shields.io/badge/dependencies-zero-a78bfa" alt="Zero npm dependencies" />
   </p>
   <p>
-    <code>Zero npm dependencies</code> ·
-    <code>macOS (Apple Silicon &amp; Intel)</code> ·
-    <code>Node.js &gt;= 22.13</code> ·
-    <code>MIT License</code>
+    <strong>English</strong> ·
+    <a href="README.zh-CN.md">简体中文</a> ·
+    <a href="#visual-tour">Screenshots</a> ·
+    <a href="#why-codex-ecg">Compare</a> ·
+    <a href="#quick-start-macos">Quick Start</a> ·
+    <a href="#configuration">Config</a> ·
+    <a href="#faq--troubleshooting">FAQ</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="assets/screenshot-hero.png" width="100%" alt="Codex ECG inline status strip inside Codex Desktop composer" />
+  <img src="assets/demo-preview.gif" width="100%" alt="Codex ECG live animated ECG waveform, turn timeline, context health, and quota forecast demo" />
 </p>
 
-> **Local-only & non-invasive:** Codex ECG reads your local `~/.codex` session logs incrementally and mounts an isolated Shadow DOM strip via loopback CDP (`127.0.0.1`). It **never modifies `/Applications/ChatGPT.app` or `Codex.app`**, preserves Apple code signing & notarization, requires **zero API keys**, and sends **zero network traffic**.
+> **Local-only & non-invasive:** Codex ECG is a lightweight OpenAI **Codex Desktop status bar, usage monitor, and quota HUD** for macOS. It reads your local `~/.codex` logs incrementally and attaches an isolated Shadow DOM strip via loopback CDP (`127.0.0.1`). It **never modifies `/Applications/ChatGPT.app` or `Codex.app`**, preserves Apple code signing & notarization, requires **zero API keys**, and sends **zero network traffic**.
+>
+> **简体中文简介：** 专为 macOS 版 Codex / ChatGPT 桌面端打造的**输入框内嵌状态栏与用量监控插件（HUD）**——实时心电图工作状态、上下文占用与压缩记录、Token 生成速度（`tok/s`）、回合耗时拆分（模型/工具/首字延迟）以及 5 小时/每周剩余额度续航预测。零第三方依赖，纯本地只读，不修改官方安装包。[查看完整中文文档 →](README.zh-CN.md)
 
 ---
 
 ## Why Codex ECG?
 
-Codex Desktop already displays the active model name and approval controls in its composer footer — so Codex ECG doesn't duplicate them or bloat the UI with sidebars or floating dashboards. Instead, it tucks **three quiet, native-sized (`13px`) indicators** into the empty space of the composer bar itself:
+Codex Desktop already displays the active model name and approval controls in its composer footer — so **Codex ECG** never duplicates them or crowds your workspace with heavy sidebars. Instead, it embeds **three native-sized (`13px`) indicators** inside the empty space of the composer bar itself:
 
-1. **Live ECG Heartbeat & Turn Timeline (`∿∿ 118.4 tok/s`)** — know at a glance whether the agent is thinking, running tools, or generating, and see *where every turn's time actually went* (Model vs. Tools vs. Wait + native TTFT).
-2. **Context Health (`◔ 64.2%`)** — track context growth per turn, see exact **compaction markers**, and estimate how many turns remain before the window fills.
-3. **Cross-Session Quota Forecast (`5h 82% · 7d 68%`)** — backfill the last 7 days of local rate-limit samples on startup and project whether your 5-hour and weekly limits will reach reset at your **30m / Today / 7d** burn pace.
+1. **Live ECG Heartbeat & Turn Timeline (`∿∿ 118.4 tok/s`)** — know at a glance whether Codex is thinking, running tools, or generating, and see *where every turn's time actually went* (Model vs. Tools vs. Wait + native TTFT).
+2. **Context Window Health (`◔ 64.2%`)** — track token growth per turn, see exact **compaction markers**, and estimate how many turns remain before the context window fills.
+3. **Cross-Session 5h & Weekly Quota Forecast (`5h 82% · 7d 68%`)** — backfills the last 7 days of local rate-limit samples on startup and projects whether your 5-hour and weekly Codex quotas will reach reset at your **30m / Today / 7d** burn pace.
+
+### How It Compares
+
+| Feature | **Codex ECG** | Menu-Bar Quota Apps (e.g. CodexBar) | Heavy Client Wrappers | Terminal CLI HUDs |
+| --- | :---: | :---: | :---: | :---: |
+| Directly inside Codex Desktop composer | ✅ | ❌ (macOS menu bar only) | Varies | ❌ (CLI only) |
+| Live event-driven AI activity ECG | ✅ | ❌ | ❌ | ❌ |
+| Per-turn Model vs. Tool timeline & native TTFT | ✅ | ❌ | ❌ | Partial |
+| Context trend + compaction markers + turns left | ✅ | ❌ | Partial | Partial |
+| Cross-session 5h / 7d quota runway forecast (`30m`/`Today`/`7d`) | ✅ | Quota % only | Quota % only | Quota % only |
+| Never patches `ChatGPT.app` / preserves Apple signature | ✅ | ✅ | Often heavyweight | ✅ |
+| Zero npm / Electron dependencies | ✅ | Native app | ❌ | Varies |
 
 ---
 
@@ -71,7 +88,7 @@ Codex Desktop already displays the active model name and approval controls in it
 
 ### Live ECG Activity Signatures
 
-Every state transition is driven strictly by real events recorded in `~/.codex/sessions/**/*.jsonl` — no fake activity animations:
+Every state transition is driven strictly by real events recorded in `~/.codex/sessions/**/*.jsonl` — no fabricated activity animations:
 
 | State | Color | Waveform | Triggering Local Event |
 | --- | --- | --- | --- |
@@ -131,7 +148,7 @@ node ./bin/codex-ecg.mjs start
 sh ./scripts/uninstall.sh
 ```
 
-Passes `--keep-config` if you want to preserve `~/.config/codex-ecg/config.json`. Uninstall never modifies `~/.codex` or `/Applications/ChatGPT.app`.
+Pass `--keep-config` if you want to preserve `~/.config/codex-ecg/config.json`. Uninstall never modifies `~/.codex` or `/Applications/ChatGPT.app`.
 
 ---
 
@@ -272,7 +289,7 @@ npm test
 npm run doctor
 ```
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+If Codex ECG helps your daily Codex workflow, consider giving it a ⭐ on GitHub! Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

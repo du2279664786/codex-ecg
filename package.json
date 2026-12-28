@@ -1,7 +1,7 @@
 {
   "name": "codex-ecg",
   "version": "0.1.0",
-  "description": "Inline live ECG heartbeat, turn timeline, context health, and quota forecast bar for OpenAI Codex Desktop (macOS).",
+  "description": "Inline status bar & HUD for OpenAI Codex Desktop (macOS) — live ECG activity waveform, context window health, token speed (tok/s), turn timeline & 5h/weekly quota forecast.",
   "homepage": "https://github.com/du2279664786/codex-ecg#readme",
   "repository": {
     "type": "git",
@@ -26,14 +26,21 @@
   },
   "keywords": [
     "codex",
+    "codex-desktop",
+    "codex-cli",
     "openai",
     "chatgpt",
     "macos",
+    "status-bar",
     "hud",
     "ecg",
     "telemetry",
     "token-usage",
-    "quota",
+    "rate-limit",
+    "quota-monitor",
+    "context-window",
+    "usage-tracker",
+    "ai-coding",
     "developer-tools"
   ],
   "files": [

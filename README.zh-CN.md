@@ -1,28 +1,31 @@
 <div align="center">
   <img src="assets/logo.svg" width="76" height="76" alt="Codex ECG Logo" />
   <h1>Codex ECG</h1>
-  <p><strong>看见 AI 的每一次思考、执行与消耗——直接嵌在 Codex 桌面端输入框里。</strong></p>
+  <p><strong>Codex 桌面端输入框内嵌状态栏 &amp; HUD —— 看见 AI 的每一次思考、执行与消耗。</strong></p>
   <p>
-    <a href="README.md">English</a> ·
-    <a href="#界面预览">真实截图</a> ·
-    <a href="#快速开始macos">快速开始</a> ·
-    <a href="#配置说明">配置说明</a> ·
-    <a href="#兼容范围">兼容范围</a> ·
-    <a href="#常见问题">常见问题</a>
+    <a href="https://github.com/du2279664786/codex-ecg/actions/workflows/ci.yml"><img src="https://github.com/du2279664786/codex-ecg/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+    <a href="https://github.com/du2279664786/codex-ecg/releases"><img src="https://img.shields.io/badge/release-v0.1.0-38bdf8" alt="Release v0.1.0" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34d399" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-111827" alt="macOS Apple Silicon and Intel" />
+    <img src="https://img.shields.io/badge/node-%3E%3D22.13-22c55e" alt="Node >= 22.13" />
+    <img src="https://img.shields.io/badge/dependencies-zero-a78bfa" alt="Zero npm dependencies" />
   </p>
   <p>
-    <code>零第三方依赖</code> ·
-    <code>macOS（Apple Silicon &amp; Intel）</code> ·
-    <code>Node.js &gt;= 22.13</code> ·
-    <code>MIT 协议</code>
+    <a href="README.md">English</a> ·
+    <strong>简体中文</strong> ·
+    <a href="#界面预览">真实截图</a> ·
+    <a href="#对比其他工具">方案对比</a> ·
+    <a href="#快速开始macos">快速开始</a> ·
+    <a href="#配置说明">配置说明</a> ·
+    <a href="#常见问题">常见问题</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="assets/screenshot-hero.png" width="100%" alt="Codex ECG 输入框内嵌状态条效果图" />
+  <img src="assets/demo-preview.gif" width="100%" alt="Codex ECG 实时动态心电波形、回合时间轴、上下文健康度与额度预测演示" />
 </p>
 
-> **纯本地只读、无侵入：** Codex ECG 仅以增量方式只读解析本地 `~/.codex` 日志，并通过仅限本机的调试接口（`127.0.0.1`）以 Shadow DOM 挂载状态条。**不修改 `/Applications/ChatGPT.app` 或 `Codex.app` 安装包**、不破坏 Apple 代码签名与公证、不需要额外 API Key、不向外部发送任何数据。
+> **纯本地只读、无侵入：** Codex ECG 是一款面向 macOS 版 OpenAI Codex / ChatGPT 桌面端的轻量**状态栏、用量统计与剩余额度监控插件（HUD）**。它按字节偏移增量读取本地 `~/.codex` 日志，并通过仅限本机的调试接口（`127.0.0.1`）以 Shadow DOM 挂载状态条。**不修改 `/Applications/ChatGPT.app` 或 `Codex.app` 安装包**、不破坏 Apple 代码签名与公证、不需要额外 API Key、不向外部发送任何数据。
 
 ---
 
@@ -32,7 +35,19 @@ Codex 桌面端输入框右下角已经原生展示了模型名称与审批按�
 
 1. **实时工作心电图 & 回合时间轴（`∿∿ 118.4 tok/s`）**：一眼看清 AI 此刻是在思考、调工具还是生成回答；悬停拆解本轮时间究竟花在**模型响应、工具执行还是等待**，附带原生首字延迟（TTFT）与可展开的最近回合小票。
 2. **上下文健康度（`◔ 64.2%`）**：展示当前占用、每轮平均增长、历史**上下文压缩节点标记**，并估算距离窗口满载大约还能聊几轮。
-3. **跨会话额度续航预测（`5h 82% · 7d 68%`）**：启动时自动回填近 7 天本地所有会话的额度记录，按每次重置周期分段计算 **30 分钟 / 今日 / 近 7 天** 消耗速度，直接判断当前节奏能否撑到下一次重置。
+3. **跨会话 5 小时 & 每周额度续航预测（`5h 82% · 7d 68%`）**：启动时自动回填近 7 天本地所有会话的额度记录，按每次重置周期分段计算 **30 分钟 / 今日 / 近 7 天** 消耗速度，直接判断当前节奏能否撑到下一次重置。
+
+### 对比其他工具
+
+| 特性 | **Codex ECG** | 菜单栏额度工具（如 CodexBar） | 重型客户端改装工具 | 终端 CLI HUD |
+| --- | :---: | :---: | :---: | :---: |
+| 直接嵌入 Codex 桌面端聊天输入框 | ✅ | ❌（仅在右上角菜单栏） | 部分支持 | ❌（仅终端） |
+| 真实日志事件驱动的 AI 工作心电图 | ✅ | ❌ | ❌ | ❌ |
+| 每轮「模型 vs 工具 vs 等待」耗时拆分与原生 TTFT | ✅ | ❌ | ❌ | 部分 |
+| 上下文曲线 + 压缩节点标记 + 剩余轮数估算 | ✅ | ❌ | 部分 | 部分 |
+| 跨会话 5h / 7d 多尺度续航预测（`30分`/`今日`/`7天`） | ✅ | 仅剩余百分比 | 仅剩余百分比 | 仅剩余百分比 |
+| 不修改 `ChatGPT.app` 安装包 / 保持 Apple 签名 | ✅ | ✅ | 往往较笨重 | ✅ |
+| 零第三方 npm / Electron 依赖 | ✅ | 原生应用 | ❌ | 视项目而定 |
 
 ---
 
@@ -271,7 +286,7 @@ npm test
 npm run doctor
 ```
 
-欢迎提交 Issue 与 PR，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+如果 Codex ECG 对你的日常开发有帮助，欢迎点一颗 ⭐ 支持！也欢迎提交 Issue 与 PR，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 开源协议
 
